@@ -15,6 +15,7 @@ class KvizViewModel : ViewModel() {
 
     var odabraniFilter by mutableStateOf("Svi moji kvizovi")
 
+
     val filteri = listOf(
         "Svi moji kvizovi",
         "Svi kvizovi",
@@ -23,14 +24,20 @@ class KvizViewModel : ViewModel() {
         "Prošli kvizovi"
     )
 
+    var upisCounter by mutableStateOf(0)
+        private set
+
     val filtriranKvizovi: List<Kviz>
-        get() = when (odabraniFilter) {
-            "Svi moji kvizovi" -> KvizStaticData.getUpisani()
-            "Svi kvizovi"      -> KvizStaticData.getAll()
-            "Urađeni kvizovi"  -> KvizStaticData.getDone()
-            "Budući kvizovi"   -> KvizStaticData.getFuture()
-            "Prošli kvizovi"   -> KvizStaticData.getNotTaken()
-            else               -> KvizStaticData.getUpisani()
+        get() {
+            upisCounter
+            return when (odabraniFilter) {
+                "Svi moji kvizovi" -> KvizStaticData.getUpisani()
+                "Svi kvizovi"      -> KvizStaticData.getAll()
+                "Urađeni kvizovi"  -> KvizStaticData.getDone()
+                "Budući kvizovi"   -> KvizStaticData.getFuture()
+                "Prošli kvizovi"   -> KvizStaticData.getNotTaken()
+                else               -> KvizStaticData.getUpisani()
+            }
         }
 
     var odabranaGodina by mutableStateOf<Int?>(null)
@@ -61,6 +68,7 @@ class KvizViewModel : ViewModel() {
             odabranaGodina = null
             odabraniPredmet = null
             odabranaGrupa = null
+            upisCounter++
         }
     }
 

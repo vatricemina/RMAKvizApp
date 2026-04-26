@@ -12,7 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import ba.unsa.etf.kvizapp.ui.screen.KvizScreen
+import ba.unsa.etf.kvizapp.navigation.NavGraph
 import ba.unsa.etf.kvizapp.ui.theme.KvizAppTheme
 
 // MainActivity.kt
@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             KvizAppTheme {
                 Surface {
-                    KvizScreen()
+                    NavGraph()
                 }
             }
         }
