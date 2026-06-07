@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "ba.unsa.etf.kvizapp"
+    namespace = "ba.etf.rma26.projekat"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ba.unsa.etf.kvizapp"
+        applicationId = "ba.etf.rma26.projekat"
         minSdk = 36
         targetSdk = 36
         versionCode = 1
@@ -59,4 +59,10 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    androidTestImplementation("org.jetbrains.kotlin:kotlin-reflect:2.0.0")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
 }
